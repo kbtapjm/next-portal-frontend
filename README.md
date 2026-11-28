@@ -7,7 +7,7 @@ Java 백엔드와 분리된 프론트엔드 전용 저장소입니다.
 ## 시작하기
 
 Node.js 22.13 이상과 실행 중인 관리자 백엔드가 필요합니다.
-현재 Next.js 16.4.3, React 19.3.1, Tailwind CSS 4.3.3을 사용하며 빌드는 Turbopack입니다.
+현재 Next.js 16.4.6, React 19.3.1, Tailwind CSS 4.3.3을 사용하며 빌드는 Turbopack입니다.
 
 ```powershell
 git clone https://github.com/kbtapjm/next-portal-frontend.git
@@ -82,6 +82,18 @@ npm run build
 `test:admin`은 Node.js 22.13 이상의 내장 테스트 실행기와 TypeScript 제거 기능으로
 API 클라이언트의 동시 토큰 갱신·권한 변경·403 처리·로그인 경합을 검증합니다.
 실제 Spring Boot·MariaDB·Redis와의 화면 연결 검증은 별도로 실행하세요.
+
+2026-11-28 보안 업데이트에서 두 앱의 Next.js와 eslint-config-next를 16.4.6으로,
+ESLint를 지원 중인 10.16.0 계열로 갱신하고 취약한 간접 의존성을 패치했습니다.
+변경된 잠금 파일은 저장소에 함께 반영합니다. 관련 [Next.js 보안 권고](https://github.com/vercel/next.js/security/advisories/GHSA-mfr8-8qww-v76h)를 참고하세요.
+
+업데이트 후 전체 `npm audit`와 운영 의존성 `npm audit --omit=dev`는 모두 취약점 0건이었습니다.
+관리자·사용자 빌드와 타입 검사, lint, 인증 테스트 6개, 실제 백엔드 경유 인증 점검을 통과했습니다.
+`npm ci --dry-run`으로 잠금 파일의 설치 계획도 확인했습니다.
+
+일부 ESLint 플러그인의 peer 범위는 아직 ESLint 9까지만 명시하여 설치 경고가 남습니다.
+현재 프로젝트의 lint·타입 검사·빌드는 통과했습니다. 지원 종료된 ESLint 9로 낮추거나
+기존 검사 규칙을 제거하는 대신, 기존 10 계열의 보안 수정 버전을 사용합니다.
 
 2026-10-27 로컬 검증에서는 실제 백엔드와 연결해 시스템 관리자, 사용자 조회 담당자,
 사용자 관리 담당자, 접근 전용, 역할 조회 전용, 역할 부여 전용 계정의 메뉴와 작업 제한을
