@@ -1,2 +1,4 @@
 @import "tailwindcss" source("../");
 @import "../../../../styles/theme.css";
+
+@source "../../../../shared";

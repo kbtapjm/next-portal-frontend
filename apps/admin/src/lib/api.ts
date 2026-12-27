@@ -1,4 +1,4 @@
-export type PermissionCode = 'admin:access' | 'user:read' | 'user:write' | 'role:read' | 'role:manage';
+export type PermissionCode = 'admin:access' | 'user:read' | 'user:write' | 'role:read' | 'role:manage' | 'menu:manage' | 'portal:access' | 'dataset:read' | 'dataset:submit' | 'dataset:manage' | 'dataset:review';
 export type MemberStatus = 'ACTIVE' | 'DISABLED';
 export type Member = { id: number; email: string; name: string; status: MemberStatus; createdAt: string; roles: string[]; permissions: string[] };
 export type MemberPage = { content: Member[]; page: number; size: number; totalElements: number; totalPages: number };
@@ -55,6 +55,17 @@ export async function login(email: string, password: string): Promise<void> {
   const response = await fetch('/api/admin/auth/login', {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', cache: 'no-store',
     body: JSON.stringify({ email, password }),
+  });
+  if (!response.ok) throw await detail(response);
+  const token = await response.json() as Token;
+  sessionGeneration += 1;
+  accessToken = token.accessToken;
+}
+
+export async function loginAsDemo(id: string): Promise<void> {
+  const response = await fetch('/api/dev-login', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', cache: 'no-store',
+    body: JSON.stringify({ id }),
   });
   if (!response.ok) throw await detail(response);
   const token = await response.json() as Token;

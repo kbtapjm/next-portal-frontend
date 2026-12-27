@@ -12,8 +12,10 @@
     "dev:user": "npm run dev --workspace @portal/user",
     "build": "npm run build --workspaces",
     "typecheck": "npm run typecheck --workspaces",
-    "lint": "eslint apps",
-    "test:admin": "node --experimental-strip-types --experimental-default-type=module --test tests/api.test.ts"
+    "lint": "eslint apps shared",
+    "test:admin": "node --experimental-strip-types --experimental-default-type=module --test tests/api.test.ts",
+    "test:user": "node --experimental-strip-types --experimental-default-type=module --test tests/user-api.test.ts",
+    "test": "node --experimental-strip-types --experimental-default-type=module --test tests/api.test.ts tests/user-api.test.ts tests/demo-login-config.test.ts tests/admin-demo-login-config.test.ts"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",

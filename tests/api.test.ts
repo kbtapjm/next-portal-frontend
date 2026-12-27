@@ -111,3 +111,30 @@ test('an older refresh cannot overwrite or sign out a newly logged in session', 
   assert.deepEqual(await api.api('/auth/me'), { authorization: 'Bearer new-session' });
   assert.equal(expired, 0);
 });
+
+
+test('demo selection sends only an alias and uses the ordinary in-memory bearer session', async () => {
+  const api = await client();
+  globalThis.fetch = async (input, init) => {
+    if (String(input) === '/api/dev-login') {
+      assert.deepEqual(JSON.parse(String(init?.body)), { id: 'admin' });
+      assert.equal(init?.credentials, 'include');
+      return token('demo-session');
+    }
+    return json({ authorization: authorization(init) });
+  };
+  await api.loginAsDemo('admin');
+  assert.deepEqual(await api.api('/auth/me'), { authorization: 'Bearer demo-session' });
+});
+
+test('an unavailable demo login preserves an existing ordinary login', async () => {
+  const api = await client();
+  globalThis.fetch = async (input, init) => {
+    if (String(input).endsWith('/auth/login')) return token('ordinary-session');
+    if (String(input) === '/api/dev-login') return json({ detail: 'Unavailable' }, 403);
+    return json({ authorization: authorization(init) });
+  };
+  await api.login('test@example.com', 'fake-test-password');
+  await assert.rejects(api.loginAsDemo('admin'), error => error instanceof api.ApiError && error.status === 403);
+  assert.deepEqual(await api.api('/auth/me'), { authorization: 'Bearer ordinary-session' });
+});

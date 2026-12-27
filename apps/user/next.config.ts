@@ -3,7 +3,8 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   poweredByHeader: false,
   async rewrites() {
-    return [{ source: '/api/:path*', destination: `${process.env.BACKEND_URL ?? 'http://localhost:8081'}/api/:path*` }];
+    const backend = process.env.BACKEND_URL ?? 'http://localhost:8081';
+    return [{ source: '/api/:path*', destination: `${backend}/api/:path*` }];
   },
 };
 export default config;
